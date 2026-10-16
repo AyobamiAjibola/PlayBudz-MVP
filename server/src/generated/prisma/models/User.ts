@@ -275,6 +275,7 @@ export type UserWhereInput = {
   gamesCreated?: Prisma.GameListRelationFilter
   participants?: Prisma.ParticipationListRelationFilter
   savedGames?: Prisma.SavedGameListRelationFilter
+  conversationMembers?: Prisma.ConversationMemberListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -299,6 +300,7 @@ export type UserOrderByWithRelationInput = {
   gamesCreated?: Prisma.GameOrderByRelationAggregateInput
   participants?: Prisma.ParticipationOrderByRelationAggregateInput
   savedGames?: Prisma.SavedGameOrderByRelationAggregateInput
+  conversationMembers?: Prisma.ConversationMemberOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -326,6 +328,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   gamesCreated?: Prisma.GameListRelationFilter
   participants?: Prisma.ParticipationListRelationFilter
   savedGames?: Prisma.SavedGameListRelationFilter
+  conversationMembers?: Prisma.ConversationMemberListRelationFilter
 }, "id" | "email" | "firebaseUid">
 
 export type UserOrderByWithAggregationInput = {
@@ -394,6 +397,7 @@ export type UserCreateInput = {
   gamesCreated?: Prisma.GameCreateNestedManyWithoutCreatorInput
   participants?: Prisma.ParticipationCreateNestedManyWithoutUserInput
   savedGames?: Prisma.SavedGameCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -418,6 +422,7 @@ export type UserUncheckedCreateInput = {
   gamesCreated?: Prisma.GameUncheckedCreateNestedManyWithoutCreatorInput
   participants?: Prisma.ParticipationUncheckedCreateNestedManyWithoutUserInput
   savedGames?: Prisma.SavedGameUncheckedCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -442,6 +447,7 @@ export type UserUpdateInput = {
   gamesCreated?: Prisma.GameUpdateManyWithoutCreatorNestedInput
   participants?: Prisma.ParticipationUpdateManyWithoutUserNestedInput
   savedGames?: Prisma.SavedGameUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -466,6 +472,7 @@ export type UserUncheckedUpdateInput = {
   gamesCreated?: Prisma.GameUncheckedUpdateManyWithoutCreatorNestedInput
   participants?: Prisma.ParticipationUncheckedUpdateManyWithoutUserNestedInput
   savedGames?: Prisma.SavedGameUncheckedUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -665,6 +672,20 @@ export type UserUpdateOneRequiredWithoutParticipantsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutParticipantsInput, Prisma.UserUpdateWithoutParticipantsInput>, Prisma.UserUncheckedUpdateWithoutParticipantsInput>
 }
 
+export type UserCreateNestedOneWithoutConversationMembersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationMembersInput, Prisma.UserUncheckedCreateWithoutConversationMembersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationMembersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutConversationMembersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutConversationMembersInput, Prisma.UserUncheckedCreateWithoutConversationMembersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutConversationMembersInput
+  upsert?: Prisma.UserUpsertWithoutConversationMembersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutConversationMembersInput, Prisma.UserUpdateWithoutConversationMembersInput>, Prisma.UserUncheckedUpdateWithoutConversationMembersInput>
+}
+
 export type UserCreateWithoutLocationInput = {
   email: string
   id?: string
@@ -686,6 +707,7 @@ export type UserCreateWithoutLocationInput = {
   gamesCreated?: Prisma.GameCreateNestedManyWithoutCreatorInput
   participants?: Prisma.ParticipationCreateNestedManyWithoutUserInput
   savedGames?: Prisma.SavedGameCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLocationInput = {
@@ -709,6 +731,7 @@ export type UserUncheckedCreateWithoutLocationInput = {
   gamesCreated?: Prisma.GameUncheckedCreateNestedManyWithoutCreatorInput
   participants?: Prisma.ParticipationUncheckedCreateNestedManyWithoutUserInput
   savedGames?: Prisma.SavedGameUncheckedCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLocationInput = {
@@ -748,6 +771,7 @@ export type UserUpdateWithoutLocationInput = {
   gamesCreated?: Prisma.GameUpdateManyWithoutCreatorNestedInput
   participants?: Prisma.ParticipationUpdateManyWithoutUserNestedInput
   savedGames?: Prisma.SavedGameUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLocationInput = {
@@ -771,6 +795,7 @@ export type UserUncheckedUpdateWithoutLocationInput = {
   gamesCreated?: Prisma.GameUncheckedUpdateManyWithoutCreatorNestedInput
   participants?: Prisma.ParticipationUncheckedUpdateManyWithoutUserNestedInput
   savedGames?: Prisma.SavedGameUncheckedUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutInterestsInput = {
@@ -794,6 +819,7 @@ export type UserCreateWithoutInterestsInput = {
   gamesCreated?: Prisma.GameCreateNestedManyWithoutCreatorInput
   participants?: Prisma.ParticipationCreateNestedManyWithoutUserInput
   savedGames?: Prisma.SavedGameCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutInterestsInput = {
@@ -817,6 +843,7 @@ export type UserUncheckedCreateWithoutInterestsInput = {
   gamesCreated?: Prisma.GameUncheckedCreateNestedManyWithoutCreatorInput
   participants?: Prisma.ParticipationUncheckedCreateNestedManyWithoutUserInput
   savedGames?: Prisma.SavedGameUncheckedCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutInterestsInput = {
@@ -856,6 +883,7 @@ export type UserUpdateWithoutInterestsInput = {
   gamesCreated?: Prisma.GameUpdateManyWithoutCreatorNestedInput
   participants?: Prisma.ParticipationUpdateManyWithoutUserNestedInput
   savedGames?: Prisma.SavedGameUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInterestsInput = {
@@ -879,6 +907,7 @@ export type UserUncheckedUpdateWithoutInterestsInput = {
   gamesCreated?: Prisma.GameUncheckedUpdateManyWithoutCreatorNestedInput
   participants?: Prisma.ParticipationUncheckedUpdateManyWithoutUserNestedInput
   savedGames?: Prisma.SavedGameUncheckedUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutGamesCreatedInput = {
@@ -902,6 +931,7 @@ export type UserCreateWithoutGamesCreatedInput = {
   location?: Prisma.UserLocationCreateNestedOneWithoutUserInput
   participants?: Prisma.ParticipationCreateNestedManyWithoutUserInput
   savedGames?: Prisma.SavedGameCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutGamesCreatedInput = {
@@ -925,6 +955,7 @@ export type UserUncheckedCreateWithoutGamesCreatedInput = {
   location?: Prisma.UserLocationUncheckedCreateNestedOneWithoutUserInput
   participants?: Prisma.ParticipationUncheckedCreateNestedManyWithoutUserInput
   savedGames?: Prisma.SavedGameUncheckedCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutGamesCreatedInput = {
@@ -964,6 +995,7 @@ export type UserUpdateWithoutGamesCreatedInput = {
   location?: Prisma.UserLocationUpdateOneWithoutUserNestedInput
   participants?: Prisma.ParticipationUpdateManyWithoutUserNestedInput
   savedGames?: Prisma.SavedGameUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutGamesCreatedInput = {
@@ -987,6 +1019,7 @@ export type UserUncheckedUpdateWithoutGamesCreatedInput = {
   location?: Prisma.UserLocationUncheckedUpdateOneWithoutUserNestedInput
   participants?: Prisma.ParticipationUncheckedUpdateManyWithoutUserNestedInput
   savedGames?: Prisma.SavedGameUncheckedUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSavedGamesInput = {
@@ -1010,6 +1043,7 @@ export type UserCreateWithoutSavedGamesInput = {
   location?: Prisma.UserLocationCreateNestedOneWithoutUserInput
   gamesCreated?: Prisma.GameCreateNestedManyWithoutCreatorInput
   participants?: Prisma.ParticipationCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSavedGamesInput = {
@@ -1033,6 +1067,7 @@ export type UserUncheckedCreateWithoutSavedGamesInput = {
   location?: Prisma.UserLocationUncheckedCreateNestedOneWithoutUserInput
   gamesCreated?: Prisma.GameUncheckedCreateNestedManyWithoutCreatorInput
   participants?: Prisma.ParticipationUncheckedCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSavedGamesInput = {
@@ -1072,6 +1107,7 @@ export type UserUpdateWithoutSavedGamesInput = {
   location?: Prisma.UserLocationUpdateOneWithoutUserNestedInput
   gamesCreated?: Prisma.GameUpdateManyWithoutCreatorNestedInput
   participants?: Prisma.ParticipationUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSavedGamesInput = {
@@ -1095,6 +1131,7 @@ export type UserUncheckedUpdateWithoutSavedGamesInput = {
   location?: Prisma.UserLocationUncheckedUpdateOneWithoutUserNestedInput
   gamesCreated?: Prisma.GameUncheckedUpdateManyWithoutCreatorNestedInput
   participants?: Prisma.ParticipationUncheckedUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutParticipantsInput = {
@@ -1118,6 +1155,7 @@ export type UserCreateWithoutParticipantsInput = {
   location?: Prisma.UserLocationCreateNestedOneWithoutUserInput
   gamesCreated?: Prisma.GameCreateNestedManyWithoutCreatorInput
   savedGames?: Prisma.SavedGameCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutParticipantsInput = {
@@ -1141,6 +1179,7 @@ export type UserUncheckedCreateWithoutParticipantsInput = {
   location?: Prisma.UserLocationUncheckedCreateNestedOneWithoutUserInput
   gamesCreated?: Prisma.GameUncheckedCreateNestedManyWithoutCreatorInput
   savedGames?: Prisma.SavedGameUncheckedCreateNestedManyWithoutUserInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutParticipantsInput = {
@@ -1180,6 +1219,7 @@ export type UserUpdateWithoutParticipantsInput = {
   location?: Prisma.UserLocationUpdateOneWithoutUserNestedInput
   gamesCreated?: Prisma.GameUpdateManyWithoutCreatorNestedInput
   savedGames?: Prisma.SavedGameUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutParticipantsInput = {
@@ -1203,6 +1243,119 @@ export type UserUncheckedUpdateWithoutParticipantsInput = {
   location?: Prisma.UserLocationUncheckedUpdateOneWithoutUserNestedInput
   gamesCreated?: Prisma.GameUncheckedUpdateManyWithoutCreatorNestedInput
   savedGames?: Prisma.SavedGameUncheckedUpdateManyWithoutUserNestedInput
+  conversationMembers?: Prisma.ConversationMemberUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutConversationMembersInput = {
+  email: string
+  id?: string
+  firebaseUid: string
+  createdAt?: Date | string
+  fullName?: string | null
+  dob?: string | null
+  gender?: string | null
+  biography?: string | null
+  image?: string | null
+  notificationEnabled?: boolean | null
+  pushToken?: string | null
+  password?: string | null
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  provider: string
+  registrationComplete?: boolean | null
+  interests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
+  location?: Prisma.UserLocationCreateNestedOneWithoutUserInput
+  gamesCreated?: Prisma.GameCreateNestedManyWithoutCreatorInput
+  participants?: Prisma.ParticipationCreateNestedManyWithoutUserInput
+  savedGames?: Prisma.SavedGameCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutConversationMembersInput = {
+  email: string
+  id?: string
+  firebaseUid: string
+  createdAt?: Date | string
+  fullName?: string | null
+  dob?: string | null
+  gender?: string | null
+  biography?: string | null
+  image?: string | null
+  notificationEnabled?: boolean | null
+  pushToken?: string | null
+  password?: string | null
+  updatedAt?: Date | string
+  refreshToken?: string | null
+  provider: string
+  registrationComplete?: boolean | null
+  interests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
+  location?: Prisma.UserLocationUncheckedCreateNestedOneWithoutUserInput
+  gamesCreated?: Prisma.GameUncheckedCreateNestedManyWithoutCreatorInput
+  participants?: Prisma.ParticipationUncheckedCreateNestedManyWithoutUserInput
+  savedGames?: Prisma.SavedGameUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutConversationMembersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutConversationMembersInput, Prisma.UserUncheckedCreateWithoutConversationMembersInput>
+}
+
+export type UserUpsertWithoutConversationMembersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutConversationMembersInput, Prisma.UserUncheckedUpdateWithoutConversationMembersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutConversationMembersInput, Prisma.UserUncheckedCreateWithoutConversationMembersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutConversationMembersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutConversationMembersInput, Prisma.UserUncheckedUpdateWithoutConversationMembersInput>
+}
+
+export type UserUpdateWithoutConversationMembersInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  biography?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notificationEnabled?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  interests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
+  location?: Prisma.UserLocationUpdateOneWithoutUserNestedInput
+  gamesCreated?: Prisma.GameUpdateManyWithoutCreatorNestedInput
+  participants?: Prisma.ParticipationUpdateManyWithoutUserNestedInput
+  savedGames?: Prisma.SavedGameUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutConversationMembersInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dob?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  biography?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notificationEnabled?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  pushToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refreshToken?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationComplete?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  interests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
+  location?: Prisma.UserLocationUncheckedUpdateOneWithoutUserNestedInput
+  gamesCreated?: Prisma.GameUncheckedUpdateManyWithoutCreatorNestedInput
+  participants?: Prisma.ParticipationUncheckedUpdateManyWithoutUserNestedInput
+  savedGames?: Prisma.SavedGameUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1215,6 +1368,7 @@ export type UserCountOutputType = {
   gamesCreated: number
   participants: number
   savedGames: number
+  conversationMembers: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1222,6 +1376,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   gamesCreated?: boolean | UserCountOutputTypeCountGamesCreatedArgs
   participants?: boolean | UserCountOutputTypeCountParticipantsArgs
   savedGames?: boolean | UserCountOutputTypeCountSavedGamesArgs
+  conversationMembers?: boolean | UserCountOutputTypeCountConversationMembersArgs
 }
 
 /**
@@ -1262,6 +1417,13 @@ export type UserCountOutputTypeCountSavedGamesArgs<ExtArgs extends runtime.Types
   where?: Prisma.SavedGameWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountConversationMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ConversationMemberWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   email?: boolean
@@ -1285,6 +1447,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   gamesCreated?: boolean | Prisma.User$gamesCreatedArgs<ExtArgs>
   participants?: boolean | Prisma.User$participantsArgs<ExtArgs>
   savedGames?: boolean | Prisma.User$savedGamesArgs<ExtArgs>
+  conversationMembers?: boolean | Prisma.User$conversationMembersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1352,6 +1515,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   gamesCreated?: boolean | Prisma.User$gamesCreatedArgs<ExtArgs>
   participants?: boolean | Prisma.User$participantsArgs<ExtArgs>
   savedGames?: boolean | Prisma.User$savedGamesArgs<ExtArgs>
+  conversationMembers?: boolean | Prisma.User$conversationMembersArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1365,6 +1529,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     gamesCreated: Prisma.$GamePayload<ExtArgs>[]
     participants: Prisma.$ParticipationPayload<ExtArgs>[]
     savedGames: Prisma.$SavedGamePayload<ExtArgs>[]
+    conversationMembers: Prisma.$ConversationMemberPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     email: string
@@ -1782,6 +1947,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   gamesCreated<T extends Prisma.User$gamesCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$gamesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   participants<T extends Prisma.User$participantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ParticipationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   savedGames<T extends Prisma.User$savedGamesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$savedGamesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SavedGamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  conversationMembers<T extends Prisma.User$conversationMembersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$conversationMembersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ConversationMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2332,6 +2498,30 @@ export type User$savedGamesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.SavedGameScalarFieldEnum | Prisma.SavedGameScalarFieldEnum[]
+}
+
+/**
+ * User.conversationMembers
+ */
+export type User$conversationMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ConversationMember
+   */
+  select?: Prisma.ConversationMemberSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ConversationMember
+   */
+  omit?: Prisma.ConversationMemberOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ConversationMemberInclude<ExtArgs> | null
+  where?: Prisma.ConversationMemberWhereInput
+  orderBy?: Prisma.ConversationMemberOrderByWithRelationInput | Prisma.ConversationMemberOrderByWithRelationInput[]
+  cursor?: Prisma.ConversationMemberWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ConversationMemberScalarFieldEnum | Prisma.ConversationMemberScalarFieldEnum[]
 }
 
 /**

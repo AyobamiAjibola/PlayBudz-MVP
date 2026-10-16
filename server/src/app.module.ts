@@ -11,6 +11,7 @@ import { EmailModule } from './email/email.module';
 import { RedisModule } from './redis/redis.module';
 import { HealthModule } from './health/health.module';
 import { GamesModule } from './modules/games/games.module';
+import { ChatModule } from './modules/chat/chat.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { GamesModule } from './modules/games/games.module';
     RedisModule,
     HealthModule,
     GamesModule,
+    ChatModule,
   ],
   providers: [
     {

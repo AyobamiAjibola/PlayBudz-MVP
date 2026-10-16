@@ -96,12 +96,10 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
 # nestjs-boiler-plate
-<<<<<<< HEAD
-=======
-# nestjs-boiler-plate
-# nestjs-boiler-plate
-# nest-js-boiler-plate
-# nest-js-boiler-plate
-# nestjs-boiler-plate
->>>>>>> 7e36f0b (feat: initialize project)
+
+<!--
+nest g module chat
+nest g service chat
+nest g controller chat -->
