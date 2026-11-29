@@ -10,6 +10,7 @@
  */
 export type * from './models/adminUser.js'
 export type * from './models/User.js'
+export type * from './models/WebhookEvent.js'
 export type * from './models/UserLocation.js'
 export type * from './models/UserInterest.js'
 export type * from './models/Game.js'

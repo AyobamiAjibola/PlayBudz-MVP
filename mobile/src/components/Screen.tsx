@@ -1,11 +1,19 @@
 import { Colors, Font, FontSize } from "@/constants/utils";
 import { ComponentType, ReactNode } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Keyboard, KeyboardAvoidingView, Platform, StyleProp, StyleSheet, TouchableOpacity, TouchableWithoutFeedback, View, ViewStyle } from "react-native";
+import { 
+  Keyboard, 
+  KeyboardAvoidingView, 
+  Platform, StyleProp, 
+  StyleSheet, TouchableOpacity, 
+  TouchableWithoutFeedback, 
+  View, ViewStyle 
+} from "react-native";
 import { SimpleLineIcons } from "@expo/vector-icons";
 import { Href, router } from "expo-router";
 import { Text } from "./ui/text";
 import { StatusBar } from "expo-status-bar";
+import { KeyboardAwareScrollView, KeyboardToolbar } from "react-native-keyboard-controller";
 
 interface ScreenProps {
   children: ReactNode;
@@ -27,7 +35,7 @@ export default function Screen({
   RenderContent, backBtnPadding=60,
   screenPaddingBottom=90, backBtnRoute,
   dismissKeyboard = false,
-  avoidKeyboard = false,
+  avoidKeyboard = false
 }: ScreenProps) {
 
   let content = (
@@ -75,7 +83,7 @@ export default function Screen({
     content = (
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        behavior={Platform.OS === "ios" ? "padding" : undefined} //can use height instead of undefined
       >
         {content}
       </KeyboardAvoidingView>

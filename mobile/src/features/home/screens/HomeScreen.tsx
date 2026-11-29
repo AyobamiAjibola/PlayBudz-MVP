@@ -4,17 +4,15 @@ import { Colors, Font, FontSize } from "@/constants/utils";
 import Screen from "@/components/Screen";
 import { AntDesign, SimpleLineIcons } from "@expo/vector-icons";
 import { Text } from "@/components/ui/text";
-import { useCallback, useState } from "react";
+import {  useState } from "react";
 import EventSection from "../components/EventSection";
-import { PlayerType } from "../types/types";
 import PlayersSection from "../components/PlayersSection";
 import RecommendedEventSection from "../components/RecommendedEventSection";
-import { router, useFocusEffect } from "expo-router";
+import { router } from "expo-router";
 import AppModal from "@/components/AppModal";
 import NotificationBellIcon from "@/assets/icons/bell.svg"
 import LocationIcon from "@/assets/icons/location.svg";
 import NotificationIcon from "@/assets/icons/notification.svg";
-import Event from "../components/Event";
 import { useEvents } from "../hooks/useEvents";
 import { useRecommendedEvent } from "../hooks/useRecommendedEvent";
 import NoEvent from "@/assets/images/noEvent.svg";
@@ -100,6 +98,7 @@ export default function HomeScreen() {
     error,
     refetch,
   } = useEvents({ page: 1, limit: 10, date, filter, status: mode });
+  
   const {
     recommendedEvents,
     isLoading: recIsLoading,

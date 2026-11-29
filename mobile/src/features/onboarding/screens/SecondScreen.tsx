@@ -12,6 +12,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { getSecureJson, saveSecureItem, saveSecureJson } from "@/components/SecureStore";
 import { OnboardingData } from "../types/onboarding.type";
 import { ON_BOARDING_DATA_KEY } from "@/constants/helper";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
 const popularSports = [
     "🏀 Basket ball",
@@ -197,16 +198,22 @@ export default function SecondScreen() {
                         keyExtractor={(item) => item}
                         className="mt-4"
                         keyboardShouldPersistTaps="handled"
+                        renderScrollComponent={(props) => (
+                            <KeyboardAwareScrollView 
+                                {...props} 
+                                bottomOffset={56} 
+                            />
+                        )}
                         renderItem={({ item }) => (
-                        <Pressable
-                            onPress={() => selectSportFromModal(item)}
-                            className="border-b py-3"
-                            style={{borderColor: Colors.lightBorderColor}}
-                        >
-                            <Text 
-                                style={{fontSize: FontSize.default, color: Colors.textGrey, marginVertical: 6}}
-                            >{item}</Text>
-                        </Pressable>
+                            <Pressable
+                                onPress={() => selectSportFromModal(item)}
+                                className="border-b py-3"
+                                style={{borderColor: Colors.lightBorderColor}}
+                            >
+                                <Text 
+                                    style={{fontSize: FontSize.default, color: Colors.textGrey, marginVertical: 6}}
+                                >{item}</Text>
+                            </Pressable>
                         )}
                         ListEmptyComponent={
                             <View className="mt-8 items-center">

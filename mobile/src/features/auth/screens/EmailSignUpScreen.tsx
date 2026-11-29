@@ -92,7 +92,7 @@ export default function EmailSignUpScreen() {
             screenPaddingBottom={0} 
             backBtnPadding={40}
             dismissKeyboard={true}
-            avoidKeyboard={true}
+            avoidKeyboard={false}
         >
             <View className="flex-1 px-6" style={{marginTop: 80}}>
                 <Text className="text-left font-bold text-black" style={{fontSize: FontSize.screenTitle, fontFamily: Font.semiBold}}>
@@ -116,6 +116,7 @@ export default function EmailSignUpScreen() {
                         keyboardType="default"
                         autoCapitalize="words"
                         autoCorrect={false}
+                        returnKeyType="done"
                     />
 
                     <AppTextInput
@@ -125,6 +126,7 @@ export default function EmailSignUpScreen() {
                         keyboardType="email-address"
                         autoCapitalize="none"
                         autoCorrect={false}
+                        returnKeyType="done"
                     />
 
                     <AppTextInput
@@ -134,6 +136,7 @@ export default function EmailSignUpScreen() {
                         secureTextEntry={!isPasswordVisible}
                         autoCapitalize="none"
                         autoCorrect={false}
+                        returnKeyType="done"
                         rightIcon={
                             <Pressable
                                 onPress={() => setIsPasswordVisible((prev) => !prev)}

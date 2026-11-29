@@ -30,12 +30,12 @@ export const useEvents = ({
         queryFn: async () => {
         const response = await api.get("/games/all", {
             params: {
-            page,
-            limit,
-            search,
-            date,
-            sport,
-            filter, status
+                page,
+                limit,
+                search,
+                date,
+                sport,
+                filter, status
             },
         });
 

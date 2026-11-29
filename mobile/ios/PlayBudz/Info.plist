@@ -36,13 +36,13 @@
       <dict>
         <key>CFBundleURLSchemes</key>
         <array>
-          <string>com.googleusercontent.apps.775139503787-3ih8lqd824v4k53b0f2i6nss1utoobrd</string>
+          <string>exp+playbudz</string>
         </array>
       </dict>
       <dict>
         <key>CFBundleURLSchemes</key>
         <array>
-          <string>exp+playbudz</string>
+          <string>com.googleusercontent.apps.775139503787-3ih8lqd824v4k53b0f2i6nss1utoobrd</string>
         </array>
       </dict>
     </array>

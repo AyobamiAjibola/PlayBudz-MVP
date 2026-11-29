@@ -41,4 +41,36 @@ export class ChatRepository {
 
     return !!member;
   }
+
+  async findConversationMessages(
+    conversationId: string,
+    skip: number,
+    take: number,
+  ) {
+    return this.prisma.message.findMany({
+      where: {
+        conversationId,
+      },
+      include: {
+        sender: {
+          select: {
+            id: true,
+            fullName: true,
+            image: true,
+          },
+        },
+      },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      skip,
+      take,
+    });
+  }
+
+  async countConversationMessages(conversationId: string) {
+    return this.prisma.message.count({
+      where: {
+        conversationId,
+      },
+    });
+  }
 }

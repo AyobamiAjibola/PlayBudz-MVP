@@ -1,6 +1,5 @@
 import { GamesService } from './games.service';
 import type { StatusFilter } from './games.service';
-import { FirebaseAuthGuard } from '../auth/guards/firebase-auth.guard';
 import {
   Body,
   Controller,
@@ -15,6 +14,7 @@ import {
   Delete,
   Patch,
   Param,
+  BadRequestException,
 } from '@nestjs/common';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import type { FirebaseUser } from 'src/common/types/authenticated-user.type';
@@ -27,6 +27,7 @@ import { extname } from 'path';
 import { diskStorage } from 'multer';
 import { parseJson } from 'src/config/json';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { AppAuthGuard } from '../auth/guards/app-auth.guard';
 
 export interface GameLocation {
   name: string;
@@ -42,7 +43,7 @@ type SportType = {
 export class GamesController {
   constructor(private readonly gamesService: GamesService) {}
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Post('create-sport-type')
   createSport(@Body() body: SportType) {
     return this.gamesService.createSpotTypes(body.sport);
@@ -53,7 +54,7 @@ export class GamesController {
     return this.gamesService.findAllSports();
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Post('create-game')
   @UseInterceptors(
     FileInterceptor('image', {
@@ -77,7 +78,7 @@ export class GamesController {
     return this.gamesService.createGame(body, user, imageUrl, location);
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Patch('update-game')
   @UseInterceptors(
     FileInterceptor('image', {
@@ -102,7 +103,7 @@ export class GamesController {
     return this.gamesService.updateGame(body, user, gameId, imageUrl, location);
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Patch('toggle-closed-state')
   async toggleCloseGame(
     @CurrentUser() user: FirebaseUser,
@@ -111,7 +112,7 @@ export class GamesController {
     return this.gamesService.toggleOpenGame(gameId, user);
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Patch('cancel-game')
   async cancelGame(
     @CurrentUser() user: FirebaseUser,
@@ -120,7 +121,7 @@ export class GamesController {
     return this.gamesService.cancelGame(gameId, user);
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Delete(':gameId/leave')
   leaveGame(
     @CurrentUser() user: FirebaseUser,
@@ -129,7 +130,7 @@ export class GamesController {
     return this.gamesService.leaveGame(gameId, user);
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Get('all')
   async findGames(
     @CurrentUser() user: FirebaseUser,
@@ -140,6 +141,12 @@ export class GamesController {
     @Query('date') date?: string,
     @Query('status') status?: StatusFilter,
   ) {
+    if (page < 1 || limit < 1 || limit > 100) {
+      throw new BadRequestException(
+        'Page must be at least 1 and limit must be between 1 and 100',
+      );
+    }
+
     return this.gamesService.findGames(
       page,
       limit,
@@ -151,6 +158,7 @@ export class GamesController {
     );
   }
 
+  //Admin Only
   @UseGuards(JwtAuthGuard)
   @Get('all-games')
   async findAllGames(
@@ -173,13 +181,13 @@ export class GamesController {
     );
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Get('game')
   async findGame(@Query('eventId') eventId: string) {
     return this.gamesService.findGame(eventId);
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Post('join-game')
   async joinGame(
     @Body() body: { gameId: string },
@@ -188,19 +196,19 @@ export class GamesController {
     return this.gamesService.joinGame(body.gameId, user);
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Post('save-game')
   async saveGame(@CurrentUser() user: FirebaseUser, @Body() gameId: string) {
     return this.gamesService.saveGame(user, gameId);
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Delete('unsave-game')
   async unSaveGame(@CurrentUser() user: FirebaseUser, @Body() gameId: string) {
     return this.gamesService.unSaveGame(user, gameId);
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Get('recommended-games')
   async findRecommendedGames(
     @CurrentUser() user: FirebaseUser,
@@ -226,7 +234,7 @@ export class GamesController {
     );
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Get('saved-games')
   async findSavedGames(
     @CurrentUser() user: FirebaseUser,
@@ -237,7 +245,7 @@ export class GamesController {
     return this.gamesService.savedGames(user, page, limit, search);
   }
 
-  @UseGuards(FirebaseAuthGuard)
+  @UseGuards(AppAuthGuard)
   @Get('participating-games')
   async findParticipatingGames(
     @CurrentUser() user: FirebaseUser,

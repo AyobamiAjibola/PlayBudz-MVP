@@ -19,7 +19,7 @@ const redirectUri = makeRedirectUri({
 
 export function useGoogleAuth() {
   const [request, , promptAsync] = Google.useAuthRequest({
-    iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
+    iosClientId: process.env.EXPO_PUBLIC_IOS_CLIENT_ID,
     androidClientId: process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID,
     webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
     scopes: ["openid", "profile", "email"],
@@ -48,7 +48,7 @@ export function useGoogleAuth() {
 
       const tokenResult = await exchangeCodeAsync(
         {
-          clientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID!,
+          clientId: process.env.EXPO_PUBLIC_IOS_CLIENT_ID!,
           code,
           redirectUri,
           extraParams: {

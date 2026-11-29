@@ -1,7 +1,7 @@
 import { View, Keyboard, TouchableOpacity, Pressable, ScrollView } from "react-native";
 import { useGoogleAuth } from "@/hooks/useGoogleAuth";
 import { loginWithEmail, signInWithApple } from "../services/auth.service";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuthStore } from "@/stores/auth.store";
 import { Text } from "@/components/ui/text";
 import { Colors, Font, FontSize } from "@/constants/utils";
@@ -28,7 +28,8 @@ export default function LoginScreen() {
     const [isGoogleLoading, setIsGoogleLoading] = useState(false);
     const refreshUser = useAuthStore((state) => state.refreshUser);
     const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-    const [isLoading, setIsLoading] = useState<boolean>(false)
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const scrollRef = useRef<ScrollView>(null);
 
     const handleEmailLogin = async () => {
         if(isLoading) return;
@@ -60,7 +61,7 @@ export default function LoginScreen() {
                 await firebaseSignOut(auth);
             }
 
-            console.error("Error from email login:", error);
+            // console.error("Error from email login:", error);
 
             Toast.show({
                 type: "error",
@@ -155,6 +156,24 @@ export default function LoginScreen() {
         }
     ]
 
+    useEffect(() => {
+        let frame: number | undefined;
+
+        const subscription = Keyboard.addListener("keyboardDidShow", () => {
+            frame = requestAnimationFrame(() => {
+                scrollRef.current?.scrollToEnd({ animated: true });
+            });
+        });
+
+        return () => {
+            subscription.remove();
+
+            if (frame !== undefined) {
+            cancelAnimationFrame(frame);
+            }
+        };
+    }, []);
+
     return (
         <Screen 
             showContent={false} 
@@ -169,6 +188,8 @@ export default function LoginScreen() {
                     justifyContent: "flex-start",
                     marginTop: 20
                 }}
+                ref={scrollRef}
+                keyboardShouldPersistTaps="handled"
             >
                 <Text className="text-left font-bold text-black" style={{fontSize: FontSize.screenTitle, fontFamily: Font.semiBold}}>
                     Welcome back
@@ -197,17 +218,10 @@ export default function LoginScreen() {
                     ))}
                 </View>
 
-                <View className="flex justify-center items-center" 
-                    style={{flexDirection: "row", position: "relative", marginVertical: 40}}
-                >
+                <View style={styles.dividerRow}>
                     <View style={styles.divider} />
-                    <Text 
-                        style={{
-                            fontSize: 20, color: Colors.textGrey, 
-                            position: "absolute",
-                            fontFamily: "RethinkSans-Bold"
-                        }}
-                    >Or</Text>
+                    <Text style={styles.dividerLabel}>Or</Text>
+                    <View style={styles.divider} />
                 </View>
 
                 <View className="flex" style={{gap: 8}}>
@@ -299,10 +313,23 @@ const styles = StyleSheet.create({
         gap: 15,
         paddingBottom: 44,
     },
+    dividerRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        alignSelf: "stretch",
+        marginVertical: 40,
+    },
     divider: {
+        flex: 1,
+        minWidth: 0,
         height: 0.6,
         backgroundColor: Colors.borderColor,
-        width: "100%",
-        marginVertical: 16,
+    },
+    dividerLabel: {
+        flexShrink: 0,
+        marginHorizontal: 10,
+        fontSize: 20,
+        color: Colors.textGrey,
+        fontFamily: "RethinkSans-Bold",
     },
 })

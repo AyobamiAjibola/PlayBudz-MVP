@@ -27,10 +27,17 @@ import { randomUUID } from 'crypto';
 import { extname } from 'path';
 import { diskStorage } from 'multer';
 import { parseJson } from 'src/config/json';
+import { AppAuthGuard } from '../auth/guards/app-auth.guard';
 
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
+
+  @UseGuards(AppAuthGuard)
+  @Get('profile')
+  getProfile(@CurrentUser() user: FirebaseUser) {
+    return this.usersService.getUserProfile(user);
+  }
 
   @Post('create-user')
   createUser(@Body() dto: CreateUserDto) {
@@ -82,13 +89,6 @@ export class UsersController {
       location,
       interests,
     );
-  }
-
-  // @UseGuards(JwtAuthGuard)
-  @UseGuards(FirebaseAuthGuard)
-  @Get('profile')
-  getProfile(@CurrentUser() user: FirebaseUser): FirebaseUser {
-    return user;
   }
 
   @Get('get-user/:id')

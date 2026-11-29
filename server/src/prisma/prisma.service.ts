@@ -17,7 +17,20 @@ export class PrismaService
 
     super({
       adapter,
-      log: ['info', 'warn', 'error'],
+      log: [
+        // {
+        //   emit: 'stdout',
+        //   level: 'query',
+        // },
+        {
+          emit: 'stdout',
+          level: 'error',
+        },
+        {
+          emit: 'stdout',
+          level: 'warn',
+        },
+      ],
     });
   }
 

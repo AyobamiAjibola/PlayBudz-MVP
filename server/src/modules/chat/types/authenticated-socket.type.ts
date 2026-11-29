@@ -3,6 +3,7 @@ import { Socket } from 'socket.io';
 export interface AuthenticatedUser {
   id: string;
   email?: string;
+  token?: string;
 }
 
 export interface AuthenticatedSocketData {

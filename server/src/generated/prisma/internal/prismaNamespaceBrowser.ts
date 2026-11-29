@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   adminUser: 'adminUser',
   User: 'User',
+  WebhookEvent: 'WebhookEvent',
   UserLocation: 'UserLocation',
   UserInterest: 'UserInterest',
   Game: 'Game',
@@ -112,6 +113,17 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const WebhookEventScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  type: 'type',
+  amount: 'amount',
+  createdAt: 'createdAt'
+} as const
+
+export type WebhookEventScalarFieldEnum = (typeof WebhookEventScalarFieldEnum)[keyof typeof WebhookEventScalarFieldEnum]
 
 
 export const UserLocationScalarFieldEnum = {
@@ -199,6 +211,7 @@ export const ConversationScalarFieldEnum = {
   name: 'name',
   imageUrl: 'imageUrl',
   directKey: 'directKey',
+  createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -212,7 +225,8 @@ export const ConversationMemberScalarFieldEnum = {
   userId: 'userId',
   role: 'role',
   joinedAt: 'joinedAt',
-  lastReadAt: 'lastReadAt'
+  lastReadAt: 'lastReadAt',
+  isVisible: 'isVisible'
 } as const
 
 export type ConversationMemberScalarFieldEnum = (typeof ConversationMemberScalarFieldEnum)[keyof typeof ConversationMemberScalarFieldEnum]

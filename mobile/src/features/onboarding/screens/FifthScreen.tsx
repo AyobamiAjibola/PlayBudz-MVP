@@ -34,8 +34,9 @@ export default function FifthScreen() {
             setIsLoading(true);
 
             const result = await getPushToken();
-
+            
             if (!result.granted) {
+                await refreshUser();
                 router.replace("/home");
                 return;
             }

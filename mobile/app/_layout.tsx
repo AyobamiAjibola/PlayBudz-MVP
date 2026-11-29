@@ -10,8 +10,8 @@ import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect, useState } from "react";
 import { Font } from "@/constants/utils";
-import AnimatedSplash from "@/components/AnimatedSplash"
-
+import AnimatedSplash from "@/components/AnimatedSplash";
+import { KeyboardProvider } from "react-native-keyboard-controller";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -161,11 +161,13 @@ function AppContent() {
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
-      <AppProvider>
-        <AuthProvider>
-          <AppContent />
-        </AuthProvider>
-      </AppProvider>
+      <KeyboardProvider>
+        <AppProvider>
+          <AuthProvider>
+            <AppContent />
+          </AuthProvider>
+        </AppProvider>
+      </KeyboardProvider>
     </SafeAreaProvider>
   );
 }

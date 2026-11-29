@@ -362,7 +362,7 @@ export default function SearchScreen() {
                 </View>
             </View>
 
-            <View style={{ flex: 1 }}>
+            <View style={{ flex: 1, backgroundColor: Colors.appBg }}>
                 {
                     activeTab === "Events" 
                         ? ( 
@@ -810,7 +810,7 @@ const styles = StyleSheet.create({
     listContent: {
         gap: 12,
         paddingTop: 20,
-        paddingBottom: 100,
+        paddingBottom: 100
     },
     plistContent: {
         paddingBottom: 100,

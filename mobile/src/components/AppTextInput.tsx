@@ -1,11 +1,12 @@
 import { Font, FontSize } from "@/constants/utils";
-import { Pressable, TextInput, TextInputProps, View } from "react-native";
+import { Pressable, StyleProp, TextInput, TextInputProps, View, ViewStyle } from "react-native";
 
 interface AppTextInputProps extends TextInputProps {
   leftIcon?: React.ReactNode;
   rightIcon?: React.ReactNode;
   onPressRightIcon?: ()=>void;
   onPressLeftIcon?: ()=>void;
+  containerStyle?: StyleProp<ViewStyle>;
 }
 
 export default function AppTextInput({
@@ -15,13 +16,14 @@ export default function AppTextInput({
   rightIcon,
   onPressRightIcon,
   onPressLeftIcon,
+  containerStyle,
   ...props
 }: AppTextInputProps) {
 
   const isPasswordField = secureTextEntry === true;
 
   return (
-    <View className="relative">
+    <View className="relative" style={containerStyle}>
       <Pressable
         onPress={onPressLeftIcon}
         style={{

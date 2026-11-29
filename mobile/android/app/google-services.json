@@ -1,37 +1,37 @@
 {
   "project_info": {
-    "project_number": "775139503787",
-    "project_id": "game-on-721e8",
-    "storage_bucket": "game-on-721e8.firebasestorage.app"
+    "project_number": "777531500283",
+    "project_id": "playbudz-291c3",
+    "storage_bucket": "playbudz-291c3.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:775139503787:android:41d202e67e2ad485bbd1ee",
+        "mobilesdk_app_id": "1:777531500283:android:c6c5adcba16a6ac178325e",
         "android_client_info": {
           "package_name": "com.playbudz.app"
         }
       },
       "oauth_client": [
         {
-          "client_id": "775139503787-55m2joo68o1hhkilg3j3kinism944rss.apps.googleusercontent.com",
+          "client_id": "777531500283-mtsgf0m78l902s3o4ir62vt962tqmij6.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDlEt_Rs6JsQ-hcPH3vwL6QuRYYH_sMvM0"
+          "current_key": "AIzaSyDs29CSAxv0JlLn7n09er538YL9oL980cw"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "775139503787-55m2joo68o1hhkilg3j3kinism944rss.apps.googleusercontent.com",
+              "client_id": "777531500283-mtsgf0m78l902s3o4ir62vt962tqmij6.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "775139503787-3ih8lqd824v4k53b0f2i6nss1utoobrd.apps.googleusercontent.com",
+              "client_id": "777531500283-6fdsv8r0cek151funed32l3vltine9fa.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
                 "bundle_id": "com.playbudz.app"

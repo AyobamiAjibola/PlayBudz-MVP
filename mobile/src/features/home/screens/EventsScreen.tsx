@@ -20,16 +20,16 @@ export default function EventsScreen() {
     const [date, setDate] = useState<string>("");
 
     const mode =
-    selected === "Upcoming"
-        ? "upcoming"
-        : selected === "Past"
-        ? "past"
-        : undefined;
+        selected === "Upcoming"
+            ? "upcoming"
+            : selected === "Past"
+            ? "past"
+            : undefined;
 
     const filter =
-    selected === "Saved"
-        ? "saved"
-        : undefined;
+        selected === "Saved"
+            ? "saved"
+            : undefined;
 
     const {
     events,

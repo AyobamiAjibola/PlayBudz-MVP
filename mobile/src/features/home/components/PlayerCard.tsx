@@ -1,8 +1,12 @@
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from "react-native";
 import { Interest, Player } from "../types/types";
 import { Image } from "expo-image";
 import { Text } from "@/components/ui/text";
 import { Colors, Font, FontSize } from "@/constants/utils";
+import { router } from "expo-router";
+import Toast from 'react-native-toast-message'
+import { useStartConversation } from "@/features/chat/hooks/useStartChat";
+import { useQueryClient } from "@tanstack/react-query";
 
 const fallbackImage = require("@/assets/events/1.jpg")
 
@@ -14,6 +18,59 @@ type IPropsPlayer = {
 export default function PlayerCard({item, cardWidth}: IPropsPlayer) {
     const sports = item.interests.filter((game: Interest) => game.interest)
     const profileImg = `${process.env.EXPO_PUBLIC_SERVER}${item.image}`;
+    const queryClient = useQueryClient();
+
+    const {
+        startConversation,
+        isLoading,
+        isError,
+        error,
+    } = useStartConversation();
+
+    const handleJoin = async (fullName: string, avatar: string, type: string) => {
+        if(item.hasStartedChat) {
+            router.push({
+                pathname: "/chat/[id]",
+                params: {
+                    id: item.conversationId,
+                    recipientId: item.id,
+                    avatar,
+                    fullName,
+                    type
+                },
+            })
+            
+            return;
+        }
+
+        startConversation(item.id, {
+          onSuccess: (data) => {
+
+            queryClient.invalidateQueries({
+                queryKey: ["user-conversations"],
+            });
+
+            router.push({
+                pathname: "/chat/[id]",
+                params: {
+                    id: data.id,
+                    recipientId: item.id,
+                    avatar,
+                    fullName,
+                    type
+                },
+            })
+          },
+    
+          onError: (error) => {
+            Toast.show({
+              type: "error",
+              text1: "Error",
+              text2: (error as Error).message
+            });
+          },
+        });
+    };
 
     return (
         <View style={[styles.container, {width: cardWidth}]}>
@@ -60,16 +117,31 @@ export default function PlayerCard({item, cardWidth}: IPropsPlayer) {
                         .join(" • ")}
                 </Text>
             </View>
-            <TouchableOpacity onPress={()=>console.log("pressed")} style={styles.startChat}>
-                <Text 
-                    style={{
-                        fontFamily: Font.semiBold, 
-                        fontSize: FontSize.sm, 
-                        color: Colors.primary
-                    }}
-                >
-                    Start chat
-                </Text>
+            <TouchableOpacity 
+                onPress={()=>
+                    handleJoin(
+                        item.fullName ?? '', 
+                        item.image ?? fallbackImage, 
+                        "DIRECT"
+                    )
+                } 
+                style={styles.startChat}
+            >
+                {isLoading
+                    ?   (
+                        <ActivityIndicator color={Colors.primary} /> 
+                    ) : (
+                        <Text 
+                            style={{
+                                fontFamily: Font.semiBold, 
+                                fontSize: FontSize.sm, 
+                                color: Colors.primary
+                            }}
+                        >
+                            {item.hasStartedChat ? "Open chat" : "Start chat"}
+                        </Text>
+                    )
+                }
             </TouchableOpacity>
         </View>
     )

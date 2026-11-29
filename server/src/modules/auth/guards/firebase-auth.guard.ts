@@ -4,6 +4,7 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { AuthenticatedRequest } from 'src/common/types/authenticated-user.type';
 import { FirebaseService } from 'src/firebase/firebase.service';
 
 @Injectable()
@@ -11,7 +12,7 @@ export class FirebaseAuthGuard implements CanActivate {
   constructor(private readonly firebaseService: FirebaseService) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const request = context.switchToHttp().getRequest();
+    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
 
     const authHeader = request.headers.authorization;
 

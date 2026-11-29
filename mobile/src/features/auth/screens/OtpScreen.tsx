@@ -91,7 +91,7 @@ export default function OtpScreen() {
     return (
         <Screen screenPaddingBottom={0}
             dismissKeyboard={true}
-            avoidKeyboard={true}
+            avoidKeyboard={false}
         >
             <View className="px-6" 
                 style={{

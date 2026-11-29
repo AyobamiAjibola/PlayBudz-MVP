@@ -18,6 +18,7 @@ import {
 import { CreateGameDto, UpdateGameDto } from './dto/create-game.dto';
 import { GamesRepository, GameWithRelations } from './games.repository';
 import { GameLocation } from './games.controller';
+import { PrismaService } from 'src/prisma/prisma.service';
 
 export type StatusFilter = 'upcoming' | 'past';
 export type GameFilter = 'saved';
@@ -50,6 +51,7 @@ export class GamesService {
     private readonly usersRepository: UsersRepository,
     private readonly logger: AppLoggerService,
     private readonly gameRepository: GamesRepository,
+    private readonly prisma: PrismaService,
   ) {}
 
   async createSpotTypes(sport: string): Promise<ApiResponse<SportTypes>> {
@@ -320,7 +322,10 @@ export class GamesService {
     date?: string,
     status?: StatusFilter,
   ): Promise<ApiResponse<Game[]>> {
-    const skip = (page - 1) * limit;
+    const currentPage = Math.max(1, page);
+    const pageSize = Math.min(100, Math.max(1, limit));
+    const skip = (currentPage - 1) * pageSize;
+
     const u = await this.usersRepository.findUnique({
       where: { firebaseUid: user.uid },
     });
@@ -414,19 +419,32 @@ export class GamesService {
       AND: conditions,
     };
 
-    const games = await this.gameRepository.findMany({
-      skip,
-      take: limit,
-      where,
-      orderBy: {
-        createdAt: 'desc',
-      },
-    });
+    const [games, total] = await this.prisma.$transaction([
+      this.prisma.game.findMany({
+        skip,
+        take: pageSize,
+        where,
+        orderBy: {
+          createdAt: 'desc',
+        },
+      }),
+
+      this.prisma.game.count({
+        where,
+      }),
+    ]);
 
     return {
       success: true,
       message: 'Successful',
       data: games,
+      pagination: {
+        page: currentPage,
+        limit: pageSize,
+        total,
+        totalPages: Math.ceil(total / pageSize),
+        hasNextPage: currentPage * pageSize < total,
+      },
     };
   }
 

@@ -12,6 +12,8 @@ import { RedisModule } from './redis/redis.module';
 import { HealthModule } from './health/health.module';
 import { GamesModule } from './modules/games/games.module';
 import { ChatModule } from './modules/chat/chat.module';
+import { WebhookModule } from './modules/webhook/webhook.module';
+import { CsvImportModule } from './modules/csv-import/csv-import.module';
 
 @Module({
   imports: [
@@ -28,6 +30,8 @@ import { ChatModule } from './modules/chat/chat.module';
     HealthModule,
     GamesModule,
     ChatModule,
+    WebhookModule,
+    CsvImportModule,
   ],
   providers: [
     {

@@ -1,3 +1,5 @@
+import type { Request } from 'express';
+
 export type AuthenticatedUser = {
   id: string;
   email: string;
@@ -5,7 +7,7 @@ export type AuthenticatedUser = {
   uid?: string;
 };
 
-export type FirebaseUser = Request & {
+export type FirebaseUser = {
   uid: string;
   id?: string;
   email?: string;
@@ -13,6 +15,6 @@ export type FirebaseUser = Request & {
   picture?: string;
 };
 
-export type AuthenticatedRequest = Request & {
-  user: AuthenticatedUser;
-};
+export interface AuthenticatedRequest extends Request {
+  user: FirebaseUser;
+}

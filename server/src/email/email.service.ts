@@ -18,7 +18,8 @@ export class EmailService {
 
   sendEmail(params: { to: string | string[]; subject: string; html: string }) {
     return this.resend.emails.send({
-      from: 'Your App <onboarding@resend.dev>',
+      from: 'PlayBudz Support <help@playbudz.app>',
+      replyTo: 'playbudzapp@gmail.com',
       to: params.to,
       subject: params.subject,
       html: params.html,

@@ -28,6 +28,11 @@ export type adminUser = Prisma.adminUserModel
  */
 export type User = Prisma.UserModel
 /**
+ * Model WebhookEvent
+ * 
+ */
+export type WebhookEvent = Prisma.WebhookEventModel
+/**
  * Model UserLocation
  * 
  */

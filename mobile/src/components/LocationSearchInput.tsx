@@ -151,6 +151,7 @@ export function LocationSearchInput({
         autoCorrect={false}
         style={{paddingLeft: 40}}
         onPressRightIcon={handleReset}
+        returnKeyType="done"
         rightIcon={
           value && 
             <Ionicons

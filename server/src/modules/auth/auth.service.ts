@@ -163,7 +163,7 @@ export class AuthService {
 
   async sendOtp(dto: { email: string }): Promise<ApiResponse<string>> {
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
-
+    console.log(otp, 'otp code');
     await this.redisService.set(`otp:${dto.email}`, otp, 300);
 
     await this.emailService.sendOtp(dto.email, otp);

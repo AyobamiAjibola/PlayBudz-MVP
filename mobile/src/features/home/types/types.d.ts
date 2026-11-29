@@ -46,14 +46,11 @@ export interface Player {
   gender: string | null;
   image: string | null;
 
-  provider: string | null;
-  password: string | null;
-  refreshToken: string | null;
-  pushToken: string | null;
-
   notificationEnabled: boolean;
   registrationComplete: boolean;
   interests: Interest[];
+  hasStartedChat: boolean;
+  conversationId: string;
 
   createdAt: string;
   updatedAt: string;

@@ -25,6 +25,7 @@
       },
       "googleServicesFile": "./google-services.json",
       "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "pan",
       "package": "com.playbudz.app",
       "permissions": [
         "android.permission.RECORD_AUDIO"

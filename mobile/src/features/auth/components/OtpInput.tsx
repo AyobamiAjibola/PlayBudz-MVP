@@ -81,6 +81,7 @@ export default function OtpInput({ length = 6, otp, setOtp }: IProps) {
         textContentType="oneTimeCode"
         autoComplete="one-time-code"
         maxLength={length}
+        returnKeyType="done"
         autoFocus
         caretHidden
         style={{

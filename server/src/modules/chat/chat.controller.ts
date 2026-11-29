@@ -1,13 +1,34 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  DefaultValuePipe,
+  Get,
+  Param,
+  ParseIntPipe,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ChatService } from './chat.service';
-import { FirebaseAuthGuard } from '../auth/guards/firebase-auth.guard';
 import type { FirebaseUser } from 'src/common/types/authenticated-user.type';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
+import { AppAuthGuard } from '../auth/guards/app-auth.guard';
+import { AddUserToGroupDto } from './dto/AddUserDto';
+
+type TypeFilter = 'ALL' | 'DIRECT' | 'GROUP';
 
 @Controller('chat')
-@UseGuards(FirebaseAuthGuard)
+@UseGuards(AppAuthGuard)
 export class ChatController {
   constructor(private readonly chatService: ChatService) {}
+
+  @Post('add-user-to-group')
+  async addUserToGroup(
+    @CurrentUser() user: FirebaseUser,
+    @Body() body: AddUserToGroupDto,
+  ) {
+    return this.chatService.addUserToGroup(user, body);
+  }
 
   @Post('direct/conversation')
   async createDirectConversation(
@@ -17,15 +38,15 @@ export class ChatController {
     return this.chatService.createDirectConversation(user, body.recipientId);
   }
 
-  @Post('create-group')
-  async createGroupConversation(
+  @Post('create-chat-group')
+  async createChatConversation(
     @CurrentUser() user: FirebaseUser,
     @Body() body: { groupName: string },
   ) {
     return this.chatService.createGroupConversation(user, body.groupName);
   }
 
-  @Post('create-group')
+  @Post('add-users-to-group')
   async addUsersToGroup(
     @CurrentUser() user: FirebaseUser,
     @Body() body: { memberIds: string[]; groupId: string },
@@ -33,11 +54,35 @@ export class ChatController {
     return this.chatService.addUsersToGroup(user, body);
   }
 
-  @Post('create-group')
-  async addUserToGroup(
+  @Get('get-user-conversations')
+  async getUserConversations(
     @CurrentUser() user: FirebaseUser,
-    @Body() body: { groupId: string },
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(50), ParseIntPipe) limit: number,
+    @Query('search') search?: string,
+    @Query('type') type?: TypeFilter,
   ) {
-    return this.chatService.addUserToGroup(user, body.groupId);
+    return await this.chatService.getMyConversations(
+      user,
+      page,
+      limit,
+      search,
+      type,
+    );
+  }
+
+  @Get('conversations/:conversationId/messages')
+  async getConversationMessages(
+    @CurrentUser() user: FirebaseUser,
+    @Param('conversationId') conversationId: string,
+    @Query('page', new DefaultValuePipe(1), ParseIntPipe) page: number,
+    @Query('limit', new DefaultValuePipe(30), ParseIntPipe) limit: number,
+  ) {
+    return this.chatService.getConversationMessages(
+      user,
+      conversationId,
+      page,
+      limit,
+    );
   }
 }

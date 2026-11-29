@@ -12,6 +12,7 @@ import { User, Prisma, UserInterest } from 'src/generated/prisma/browser';
 import { AppLoggerService } from 'src/shared/logger/logger.service';
 import { FirebaseService } from 'src/firebase/firebase.service';
 import type { FirebaseUser } from 'src/common/types/authenticated-user.type';
+import { PrismaService } from 'src/prisma/prisma.service';
 
 export interface UserLocation {
   name: string;
@@ -31,9 +32,32 @@ export class UsersService {
     private readonly usersRepository: UsersRepository,
     private readonly logger: AppLoggerService,
     private readonly firebaseService: FirebaseService,
+    private readonly prisma: PrismaService,
     // private auth: admin.auth.Auth;
   ) {
     // this.auth = this.firebaseApp.auth();
+  }
+
+  private async findUser(userUid: string) {
+    const u = await this.usersRepository.findUnique({
+      where: { firebaseUid: userUid },
+    });
+
+    if (!u) {
+      throw new NotFoundException('User not found');
+    }
+
+    return u;
+  }
+
+  async getUserProfile(user: FirebaseUser): Promise<ApiResponse<User>> {
+    const u = await this.findUser(user.uid);
+
+    return {
+      success: true,
+      message: 'Successful',
+      data: u,
+    };
   }
 
   async getUser(id: string): Promise<ApiResponse<User | null>> {
@@ -299,7 +323,7 @@ export class UsersService {
     limit: number = 10,
     user: FirebaseUser,
     search?: string,
-  ): Promise<ApiResponse<User[]>> {
+  ): Promise<ApiResponse<any[]>> {
     const skip = (page - 1) * limit;
 
     const u = await this.usersRepository.findUnique({
@@ -355,10 +379,66 @@ export class UsersService {
       },
     });
 
+    const directKeys: string[] = users.map((player) =>
+      [u.id, player.id].sort().join(':'),
+    );
+
+    const conversations = await this.prisma.conversation.findMany({
+      where: {
+        type: 'DIRECT',
+        directKey: {
+          in: directKeys,
+        },
+      },
+      select: {
+        id: true,
+        directKey: true,
+        members: {
+          where: {
+            userId: u.id,
+          },
+          select: {
+            isVisible: true,
+          },
+        },
+      },
+    });
+
+    const conversationMap = new Map(
+      conversations.map((conversation) => [
+        conversation.directKey,
+        conversation,
+      ]),
+    );
+
+    const finalUsers = users.map((player) => {
+      const directKey = [u.id, player.id].sort().join(':');
+
+      const conversation = conversationMap.get(directKey);
+
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+      const hasStartedChat =
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+        conversation?.members.some((member) => member.isVisible === true) ??
+        false;
+
+      const { pushToken, refreshToken, password, provider, ...playerData } =
+        player;
+
+      console.log(pushToken, refreshToken, password, provider);
+
+      return {
+        ...playerData,
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+        hasStartedChat,
+        conversationId: hasStartedChat ? (conversation?.id ?? null) : null,
+      };
+    });
+
     return {
       success: true,
       message: 'Successful',
-      data: users,
+      data: finalUsers,
     };
   }
 }

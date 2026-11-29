@@ -100,6 +100,7 @@ Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
 # nestjs-boiler-plate
 
 <!--
-nest g module chat
-nest g service chat
-nest g controller chat -->
+npx nest g service webhook
+npx nest g controller webhook
+npx nest g module webhook
+ -->

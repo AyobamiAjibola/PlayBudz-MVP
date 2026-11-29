@@ -1,10 +1,7 @@
-import Screen from "@/components/Screen";
-import { Text } from "@/components/ui/text";
+import ChatScreen from "@/features/chat/screen/ChatScreen";
 
-export default function ChatScreen() {
+export default function Chat() {
   return (
-    <Screen>
-        <Text>Chat</Text>
-    </Screen>
+    <ChatScreen/>
   )
 }
