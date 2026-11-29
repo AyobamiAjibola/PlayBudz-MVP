@@ -45,6 +45,16 @@ async function bootstrap() {
 
   app.useLogger(app.get(Logger));
 
+  const expressApp = app.getHttpAdapter().getInstance();
+
+  expressApp.get('/api/health', (_req, res) => {
+    res.status(200).json({ status: 'ok' });
+  });
+
+  expressApp.get('/favicon.ico', (_req, res) => {
+    res.status(204).end();
+  });
+
   const port = process.env.PORT ?? 3000;
 
   await app.listen(port);

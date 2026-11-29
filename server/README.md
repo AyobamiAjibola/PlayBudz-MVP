@@ -104,3 +104,15 @@ npx nest g service webhook
 npx nest g controller webhook
 npx nest g module webhook
  -->
+
+# cd ~/PlayBudz-MVP
+
+# npm ci 'install dependencies'
+
+# npx prisma generate &&
+
+# npx prisma migrate deploy &&
+
+# npm run build &&
+
+# npm run start:prod
