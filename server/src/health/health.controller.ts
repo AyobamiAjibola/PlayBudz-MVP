@@ -17,7 +17,7 @@ export class HealthController {
     };
   }
 
-  @Get('ready')
+  @Get('db-ready')
   @HealthCheck()
   ready() {
     return this.health.check([() => this.prisma.isHealthy('database')]);

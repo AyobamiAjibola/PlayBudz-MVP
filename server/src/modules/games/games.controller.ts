@@ -43,7 +43,7 @@ type SportType = {
 export class GamesController {
   constructor(private readonly gamesService: GamesService) {}
 
-  @UseGuards(AppAuthGuard)
+  // @UseGuards(AppAuthGuard)
   @Post('create-sport-type')
   createSport(@Body() body: SportType) {
     return this.gamesService.createSpotTypes(body.sport);
