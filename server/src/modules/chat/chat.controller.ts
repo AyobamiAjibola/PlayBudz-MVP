@@ -7,13 +7,21 @@ import {
   ParseIntPipe,
   Post,
   Query,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ChatService } from './chat.service';
 import type { FirebaseUser } from 'src/common/types/authenticated-user.type';
 import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { AppAuthGuard } from '../auth/guards/app-auth.guard';
 import { AddUserToGroupDto } from './dto/AddUserDto';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { diskStorage } from 'multer';
+import { randomUUID } from 'crypto';
+import { extname } from 'path';
+import { ImageTypeValidationPipe } from 'src/common/pipes/image-type-validation.pipe';
+import { FileSizeValidationPipe } from 'src/common/pipes/file-size-validation.pipe';
 
 type TypeFilter = 'ALL' | 'DIRECT' | 'GROUP';
 
@@ -39,11 +47,30 @@ export class ChatController {
   }
 
   @Post('create-chat-group')
+  @UseInterceptors(
+    FileInterceptor('image', {
+      storage: diskStorage({
+        destination: './uploads/profile',
+        filename: (req, file, cb) => {
+          const fileName = `${randomUUID()}${extname(file.originalname)}`;
+          cb(null, fileName);
+        },
+      }),
+    }),
+  )
   async createChatConversation(
     @CurrentUser() user: FirebaseUser,
-    @Body() body: { groupName: string },
+    @Body() body: { groupName: string; memberIds: string },
+    @UploadedFile(new FileSizeValidationPipe(), new ImageTypeValidationPipe())
+    file: Express.Multer.File,
   ) {
-    return this.chatService.createGroupConversation(user, body.groupName);
+    const imageUrl = file ? `/uploads/profile/${file.filename}` : '';
+    return this.chatService.createGroupConversation(
+      user,
+      body.groupName,
+      body.memberIds,
+      imageUrl,
+    );
   }
 
   @Post('add-users-to-group')

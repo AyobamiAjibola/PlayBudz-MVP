@@ -11,15 +11,13 @@ import NoChat from "@/assets/icons/No-Chat.svg";
 import { AppButton } from "@/components/ui/button";
 import { conversations } from "../types/types";
 import { Avatar } from "../components/Avatar";
-import { AntDesign, Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import { formatRelativeTime } from "../utils";
-import AppModal from "@/components/AppModal";
-import PeopleIcon from "@/assets/icons/people2.svg";
 
 type ChatTab = "All" | "Direct" | "Group";
 const tabs: ChatTab[] = ["All", "Direct", "Group"];
 
-const RenderEmptyChat = ({onPress}: {onPress: ()=>void}) => {
+const RenderEmptyChat = ({onPress, tab}: {onPress: ()=>void, tab: string}) => {
     return (
         <View style={styles.noChat}>
             <NoChat height={91.02} width={117}/>
@@ -30,7 +28,7 @@ const RenderEmptyChat = ({onPress}: {onPress: ()=>void}) => {
                   marginTop: 16
                 }}
             >
-                No Chat History
+                {tab === 'Group' ? 'No group chats yet' : 'No direct messages yet'}
             </Text>
             <Text
                 style={{
@@ -40,11 +38,14 @@ const RenderEmptyChat = ({onPress}: {onPress: ()=>void}) => {
                   marginTop: 10
                 }}
             >
-                Start a chat with friends or others {'\n'} in your event.
+                {tab !== 'Group' 
+                    ? `Start a chat with friends or others in your event.`
+                    : "Start a group chat with friends or other event participants."
+                }
             </Text>
             <AppButton
                 onPress={onPress}
-                title="Start chat"
+                title={tab === "Group" ? "Create Group" : "Start chat"}
                 buttonStyle={{
                     borderRadius: 24,
                     width: 200,
@@ -56,18 +57,33 @@ const RenderEmptyChat = ({onPress}: {onPress: ()=>void}) => {
 }
 
 const ChatCard = ({item}: {item: conversations}) => {
+    const isGroup = item.type === "GROUP";
+    const lastMessage = item.lastMessage;
+    const senderName = lastMessage?.senderName;
+
+    const preview = lastMessage
+        ? isGroup && senderName
+            ? `${senderName}: ${lastMessage.content}`
+            : lastMessage.content
+        : "Start a conversation";
+
     return (
         <TouchableOpacity
-            onPress={()=>router.push({
-                pathname: "/chat/[id]",
-                params: {
-                    id: item.id,
-                    recipientId: item.lastMessage?.senderId,
-                    avatar: item.avatar,
-                    fullName: item.name,
-                    type: item.type
-                },
-            })}
+            onPress={() =>
+                router.push({
+                    pathname: "/chat/[id]",
+                    params: {
+                        id: item.id,
+                        type: item.type,
+                        ...(isGroup ? { membersCount: String(item.membersCount) } : {}),
+                        ...(item.avatar ? { avatar: item.avatar } : {}),
+                        ...(item.name ? { fullName: item.name } : {}),
+                        ...(!isGroup && item.recipientId
+                            ? { recipientId: item.recipientId }
+                            : {}),
+                    },
+                })
+            }
             style={styles.chatContainer}
         >
             <Avatar
@@ -125,30 +141,26 @@ const ChatCard = ({item}: {item: conversations}) => {
                         </View>
                     )}
                 </View>
-                <View
-                    style={{
-                        alignItems: "center",
-                        justifyContent: "flex-start",
-                        flexDirection: "row",
-                        marginTop: 4
-                    }}
-                >
-                    <Text 
-                        style={{
-                            fontSize: FontSize.sm,
-                            fontFamily: item.unreadCount > 0 ? Font.semiBold : Font.regular
-                        }}
-                    >
-                        {item.lastMessage?.content ?? "Start a conversation"}
-                    </Text>
-                    <Ionicons name='ellipse' size={4} style={{marginHorizontal: 4}}/>
+                <View style={{ flexDirection: "row", alignItems: "center", marginTop: 4 }}>
                     <Text
+                        numberOfLines={1}
                         style={{
-                            fontSize: FontSize.sm
+                        flexShrink: 1,
+                        fontSize: FontSize.sm,
+                        fontFamily: item.unreadCount > 0 ? Font.semiBold : Font.regular,
                         }}
                     >
-                        {formatRelativeTime(item.lastMessage?.createdAt)}
+                        {preview}
                     </Text>
+
+                    {lastMessage?.createdAt && (
+                        <>
+                            <Ionicons name="ellipse" size={4} style={{ marginHorizontal: 4 }} />
+                            <Text style={{ fontSize: FontSize.sm }}>
+                                {formatRelativeTime(lastMessage.createdAt)}
+                            </Text>
+                        </>
+                    )}
                 </View>
             </View>
         </TouchableOpacity>
@@ -159,14 +171,13 @@ export default function ChatScreen() {
     const [search, setSearch] = useState<string>("");
     const [selected, setSelected] = useState<ChatTab>("All");
     const [refreshing, setRefreshing] = useState<boolean>(false);
-    const [createChat, setCreateChat] = useState<boolean>(false);
 
     const mode =
         selected === "All"
             ? "ALL"
             : selected === "Direct"
             ? "DIRECT"
-            : undefined;
+            : "GROUP";
 
     const {
         conversations,
@@ -228,7 +239,7 @@ export default function ChatScreen() {
                     </Text>
 
                     <TouchableOpacity 
-                        onPress={()=>setCreateChat(true)}
+                        onPress={()=>router.push("/chat/create-group")}
                     >
                         <AddChat/>
                     </TouchableOpacity>
@@ -255,7 +266,7 @@ export default function ChatScreen() {
                 <FlatList
                     data={conversations}
                     ListHeaderComponent={
-                        <View style={[styles.filter, {display: !conversations?.length ? 'none' : 'flex'}]}>
+                        <View style={[styles.filter, {display: 'flex'}]}>
                             {tabs.map((item) => (
                                 <TouchableOpacity key={item} onPress={()=>handleChange(item)}>
                                     <Text
@@ -284,60 +295,12 @@ export default function ChatScreen() {
                     showsVerticalScrollIndicator={false}
                     ListEmptyComponent={
                         <RenderEmptyChat 
-                            onPress={()=>router.push('/home')} 
+                            onPress={()=>router.push('/home')}
+                            tab={selected}
                         />
                     }
                 />
             </View>
-
-            <AppModal
-                visible={createChat}
-                setVisible={setCreateChat}
-            >
-                <View style={styles.modalContainer}>
-                    <View
-                        style={{
-                            justifyContent: "flex-end",
-                            alignItems: "flex-end",
-                            paddingTop: 24,
-                            paddingRight: 24
-                        }}
-                    >
-                        <AntDesign 
-                            name="close"
-                            size={25} color="#939DB1" 
-                            onPress={()=>setCreateChat(false)}
-                        />
-                    </View>
-                    <View className="px-6">
-                        <AppTextInput
-                            placeholder='Search people'
-                            leftIcon={<SearchIcon />}
-                            value={search}
-                            onChangeText={(text) => setSearch(text)}
-                            containerStyle={{
-                                marginTop: 20,
-                                marginBottom: 15
-                            }}
-                        />
-
-                        <View
-                            style={{
-                                justifyContent: "space-between",
-                                alignItems: "center"
-                            }}
-                        >
-                            <View>
-                                <PeopleIcon/>
-                                <Text>
-                                    Create a group chat
-                                </Text>
-                            </View>
-                            
-                        </View>
-                    </View>
-                </View>
-            </AppModal>
         </View>
     )
 }
@@ -354,7 +317,7 @@ const styles = StyleSheet.create({
     noChat: {
         alignItems: "center",
         flexDirection: "column",
-        marginTop: 40
+        marginTop: 80
     },
     listContent: {
         // flexGrow: 1,
@@ -392,12 +355,5 @@ const styles = StyleSheet.create({
         shadowRadius: 2,
         // Android
         elevation: 6,
-    },
-    modalContainer: {
-        height: "90%",
-        borderTopRightRadius: 24,
-        borderTopLeftRadius: 24,
-        backgroundColor: Colors.appBg,
-        paddingBottom: 20
     },
 })

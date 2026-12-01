@@ -39,6 +39,7 @@ const toastConfig = {
         fontFamily: Font.regular,
         fontSize: 13,
         flexWrap: "wrap",
+        color: "black"
       }}
     />
   ),
@@ -66,6 +67,7 @@ const toastConfig = {
         fontFamily: Font.regular,
         fontSize: 13,
         flexWrap: "wrap",
+        color: "black"
       }}
     />
   ),

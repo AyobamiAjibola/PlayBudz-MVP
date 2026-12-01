@@ -19,6 +19,7 @@ interface conversations {
   lastMessage: any | null;
   membersCount: number;
   updatedAt: string;
+  recipientId: string | null;
   lastMessage: {
     id: string;
     conversationId: string;
@@ -26,6 +27,7 @@ interface conversations {
     content: string;
     createdAt: Date;
     clientMessageId: string;
+    senderName: string | null;
   };
   unreadCount: number;
   membersCount: number;

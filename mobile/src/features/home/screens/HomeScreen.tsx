@@ -1,14 +1,14 @@
-import { ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
+import { RefreshControl, ScrollView, StyleSheet, TouchableOpacity, View } from "react-native";
 import { useAuthStore } from "@/stores/auth.store";
 import { Colors, Font, FontSize } from "@/constants/utils";
 import Screen from "@/components/Screen";
 import { AntDesign, SimpleLineIcons } from "@expo/vector-icons";
 import { Text } from "@/components/ui/text";
-import {  useState } from "react";
+import {  useCallback, useState } from "react";
 import EventSection from "../components/EventSection";
 import PlayersSection from "../components/PlayersSection";
 import RecommendedEventSection from "../components/RecommendedEventSection";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import AppModal from "@/components/AppModal";
 import NotificationBellIcon from "@/assets/icons/bell.svg"
 import LocationIcon from "@/assets/icons/location.svg";
@@ -186,6 +186,19 @@ export default function HomeScreen() {
     )
   }
 
+  const refreshScreen = useCallback(() => {
+    void Promise.all([
+      recRefetch(),
+      refetch(),
+      sRefetch(),
+      pRefetch(),
+    ]).catch((error) => {
+      console.error("Unable to refresh screen", error);
+    });
+  }, [recRefetch, refetch, sRefetch, pRefetch]);
+
+  useFocusEffect(refreshScreen);
+
   return (
     <Screen
       showContent={true} 
@@ -195,6 +208,17 @@ export default function HomeScreen() {
       <ScrollView 
         contentContainerStyle={{ flexGrow: 1, paddingBottom: 60 }}
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={
+              isFetching || 
+              recIsFetching || 
+              sIsFetching ||
+              pIsFetching
+            }
+            onRefresh={refreshScreen}
+          />
+        }
       >
         <View style={{marginTop: 30}}>
           <View style={{paddingHorizontal: 24}}>

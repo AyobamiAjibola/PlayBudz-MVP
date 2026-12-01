@@ -84,7 +84,19 @@ export default function EmailSignUpScreen() {
         }
     }
 
-    const validate = !email && !name && !password
+    const passwordRules = [
+        { label: "At least 8 characters", met: password.length >= 8 },
+        { label: "One lowercase letter", met: /[a-z]/.test(password) },
+        { label: "One uppercase letter", met: /[A-Z]/.test(password) },
+        {
+            label: "One special character",
+            met: /[!@#$%^&*()_+\-=[\]{};:'",.<>?\/\\|`~]/.test(password),
+        },
+    ];
+
+    const isPasswordValid = passwordRules.every((rule) => rule.met);
+
+    const validate = !email && !name && !password && !isPasswordValid
 
     return (
         <Screen 
@@ -94,7 +106,7 @@ export default function EmailSignUpScreen() {
             dismissKeyboard={true}
             avoidKeyboard={false}
         >
-            <View className="flex-1 px-6" style={{marginTop: 80}}>
+            <View className="flex-1 px-6" style={{marginTop: 10}}>
                 <Text className="text-left font-bold text-black" style={{fontSize: FontSize.screenTitle, fontFamily: Font.semiBold}}>
                     Let’s create your account 
                 </Text>
@@ -157,6 +169,28 @@ export default function EmailSignUpScreen() {
                             </Pressable>
                         }
                     />
+
+                    <View style={{ gap: 6 }}>
+                        {passwordRules.map(({ label, met }) => {
+                            const color = met ? "#15803D" : "#6B7280";
+
+                            return (
+                                <View
+                                    key={label}
+                                    accessible
+                                    accessibilityLabel={`${label}, ${met ? "met" : "not met"}`}
+                                    style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+                                >
+                                    <Ionicons
+                                        name={met ? "checkmark-circle" : "ellipse-outline"}
+                                        size={18}
+                                        color={color}
+                                    />
+                                    <Text style={{ color, fontSize: 14 }}>{label}</Text>
+                                </View>
+                            );
+                        })}
+                    </View>
                 </View>
             </View>
 

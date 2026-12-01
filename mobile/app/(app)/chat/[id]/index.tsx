@@ -16,7 +16,7 @@ import { useSendMessage } from "@/features/chat/hooks/useSendMessage";
 import Toast from 'react-native-toast-message';
 import { socket } from "@/features/chat/services/socket";
 import { useUserPresence } from "@/features/chat/hooks/useUserPresence";
-import { KeyboardAvoidingView, KeyboardToolbar, useKeyboardState } from "react-native-keyboard-controller";
+import { KeyboardAvoidingView, useKeyboardState } from "react-native-keyboard-controller";
 
 interface ChatMessageProps {
   message: ConversationMessage;
@@ -24,17 +24,35 @@ interface ChatMessageProps {
 }
 
 export default function ViewChat() {
-  const { id, fullName, avatar, type, recipientId } = useLocalSearchParams<{
-    id: string;
-    avatar: string;
-    fullName: string;
-    type: string;
-    recipientId: string;
-  }>();
+  const { id, fullName, avatar, type, recipientId, membersCount } =
+    useLocalSearchParams<{
+      id: string;
+      fullName?: string;
+      avatar?: string;
+      type?: "DIRECT" | "GROUP";
+      recipientId?: string;
+      membersCount?: string;
+    }>();
+
+  const isGroup = type === "GROUP";
+  const title = fullName || (isGroup ? "Group chat" : "Chat");
+  const participantCount = membersCount ? Number(membersCount) : null;
+
+  const { isOnline, isLoading: isOnlineLoading } = useUserPresence(
+    isGroup ? "" : (recipientId ?? ""),
+  );
+
+  const subtitle = isGroup
+    ? participantCount === null
+      ? null
+      : `${participantCount} ${participantCount === 1 ? "participant" : "participants"}`
+    : recipientId && !isOnlineLoading
+      ? isOnline ? "Online" : "Offline"
+      : null;
+
   const { isJoined } = useChat(id ?? "");
   const user = useAuthStore((state) => state.user);
   const [message, setMessage] = useState<string>("");
-  const { isOnline, isLoading: isOnlineLoading } = useUserPresence(recipientId);
   const isKeyboardVisible = useKeyboardState((state) => state.isVisible);
   const { sendMessage, isSending } = useSendMessage(id);
 
@@ -89,24 +107,20 @@ export default function ViewChat() {
             <ArrowIcon/>
           </TouchableOpacity>
           <Avatar
-            name={fullName}
-            avatar={avatar}
+            name={title}
+            avatar={avatar ?? ""}
             size={48}
-            borderRadius={type === 'GROUP' ? "20%" : "100%"}
+            borderRadius={isGroup ? "20%" : "100%"}
           />
-          <View>
-            <Text style={{fontFamily: Font.bold}}>
-              {fullName}
+
+          <View style={{ flex: 1 }}>
+            <Text numberOfLines={1} style={{ fontFamily: Font.bold }}>
+              {title}
             </Text>
-            {!isLoading && (
-              <Text
-                style={{
-                  fontSize: 14,
-                  color: "#7C7C9C"
-                  // color: isOnline ? "#16a34a" : "#7C7C9C"
-                }}
-              >
-                {isOnline ? "Online" : "Offline"}
+
+            {subtitle && (
+              <Text style={{ fontSize: 14, color: "#7C7C9C" }}>
+                {subtitle}
               </Text>
             )}
           </View>
@@ -123,6 +137,9 @@ export default function ViewChat() {
     currentUserId,
   }: ChatMessageProps) => {
     const isMine = message.senderId === currentUserId;
+
+    const senderName = message.sender?.fullName || "Unknown sender";
+    const senderAvatar = message.sender?.image;
 
     const time = new Date(message.createdAt).toLocaleTimeString(
       "en-CA",
@@ -141,16 +158,12 @@ export default function ViewChat() {
       >
         {!isMine && (
           <View className="mr-1">
-            {message.sender.image ? (
-              <Avatar
-                name={fullName}
-                avatar={avatar}
-                size={20}
-              />
+            {senderAvatar ? (
+              <Avatar name={senderName} avatar={senderAvatar} size={20} />
             ) : (
-              <View className="w-5 h-5 rounded-full bg-gray-300 items-center justify-center">
+              <View className="h-5 w-5 items-center justify-center rounded-full bg-gray-300">
                 <Text className="text-[9px] text-gray-700">
-                  {message.sender.fullName?.charAt(0)}
+                  {senderName.charAt(0).toUpperCase()}
                 </Text>
               </View>
             )}
@@ -164,6 +177,19 @@ export default function ViewChat() {
               : "bg-[#EBEBEF] rounded-bl-sm"
           }`}
         >
+          {isGroup && !isMine && (
+            <Text
+              numberOfLines={1}
+              style={{
+                color: "#087A42",
+                fontFamily: Font.semiBold,
+                fontSize: 13,
+                marginBottom: 2,
+              }}
+            >
+              {senderName}
+            </Text>
+          )}
           <Text
             className={`text-[13px] leading-5 ${
               isMine ? "text-white" : "text-[#4A4A62]"
@@ -286,9 +312,9 @@ export default function ViewChat() {
         />
         <Pressable onPress={handleSendMessage}
           disabled={
-            !message.trim() ||
-            isSending ||
-            !isJoined
+            !message.trim()
+            // isSending ||
+            // !isJoined
           }
 
           style={{

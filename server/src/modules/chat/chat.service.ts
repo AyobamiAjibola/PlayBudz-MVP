@@ -71,25 +71,58 @@ export class ChatService {
   async createGroupConversation(
     user: FirebaseUser,
     groupName: string,
+    memberIds: string,
+    imageUrl: string,
   ): Promise<ApiResponse<Conversation>> {
-    const u = await this.findUser(user.uid);
-
     const name = groupName.trim();
 
     if (!name) {
       throw new BadRequestException('Group name is required');
     }
 
-    const conversation = await this.createConversation({
-      type: 'GROUP',
-      name,
-      createdById: u.id,
-      members: [
-        {
-          userId: u.id,
-          role: 'ADMIN',
+    const creator = await this.findUser(user.uid);
+
+    const inviteeIds = [
+      ...new Set(
+        memberIds
+          .split(',')
+          .map((id) => id.trim())
+          .filter((id) => id !== '' && id !== creator.id),
+      ),
+    ];
+
+    if (inviteeIds.length === 0) {
+      throw new BadRequestException('Select at least one other member');
+    }
+
+    const inviteeCount = await this.prisma.user.count({
+      where: { id: { in: inviteeIds } },
+    });
+
+    if (inviteeCount !== inviteeIds.length) {
+      throw new BadRequestException('One or more selected users do not exist');
+    }
+
+    const conversation = await this.prisma.conversation.create({
+      data: {
+        type: 'GROUP',
+        name,
+        imageUrl: imageUrl,
+        createdById: creator.id,
+        members: {
+          createMany: {
+            data: [
+              { userId: creator.id, role: 'ADMIN', isVisible: true },
+              ...inviteeIds.map((userId) => ({
+                userId,
+                role: 'MEMBER' as const,
+                isVisible: true,
+              })),
+            ],
+          },
         },
-      ],
+      },
+      include: { members: true },
     });
 
     return {
@@ -148,6 +181,7 @@ export class ChatService {
             data: dto.memberIds.map((userId) => ({
               userId,
               role: 'MEMBER' as const,
+              isVisible: true,
             })),
             skipDuplicates: true,
           },
@@ -868,6 +902,11 @@ export class ChatService {
       );
 
       const lastMessage = conversation.messages[0] ?? null;
+      const lastSender = lastMessage
+        ? conversation.members.find(
+            (member) => member.userId === lastMessage.senderId,
+          )
+        : undefined;
 
       // Read the count from the map instead of querying PostgreSQL
       const unreadCount = unreadCountMap.get(conversation.id) ?? 0;
@@ -882,7 +921,13 @@ export class ChatService {
           ? conversation.imageUrl
           : (otherUser?.user.image ?? null),
 
-        lastMessage,
+        recipientId: isGroup ? null : (otherUser?.userId ?? null),
+        lastMessage: lastMessage
+          ? {
+              ...lastMessage,
+              senderName: lastSender?.user.fullName ?? null,
+            }
+          : null,
         unreadCount,
         membersCount: conversation.members.length,
         updatedAt: conversation.updatedAt,

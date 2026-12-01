@@ -47,10 +47,6 @@ async function bootstrap() {
 
   const expressApp = app.getHttpAdapter().getInstance();
 
-  expressApp.get('/api/health', (_req, res) => {
-    res.status(200).json({ status: 'ok' });
-  });
-
   expressApp.get('/favicon.ico', (_req, res) => {
     res.status(204).end();
   });

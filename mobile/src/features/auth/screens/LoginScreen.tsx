@@ -156,6 +156,18 @@ export default function LoginScreen() {
         }
     ]
 
+    const passwordRules = [
+        { label: "At least 8 characters", met: password.length >= 8 },
+        { label: "One lowercase letter", met: /[a-z]/.test(password) },
+        { label: "One uppercase letter", met: /[A-Z]/.test(password) },
+        {
+            label: "One special character",
+            met: /[!@#$%^&*()_+\-=[\]{};:'",.<>?\/\\|`~]/.test(password),
+        },
+    ];
+
+    const isPasswordValid = passwordRules.every((rule) => rule.met);
+
     useEffect(() => {
         let frame: number | undefined;
 
@@ -186,7 +198,8 @@ export default function LoginScreen() {
                 contentContainerStyle={{
                     flexGrow: 1,
                     justifyContent: "flex-start",
-                    marginTop: 20
+                    marginTop: 20,
+                    paddingBottom: 20
                 }}
                 ref={scrollRef}
                 keyboardShouldPersistTaps="handled"
@@ -262,14 +275,37 @@ export default function LoginScreen() {
                             Forgot password?
                         </Text>
                     </TouchableOpacity>
+
+                    <View style={{ marginTop: 10, gap: 6 }}>
+                        {passwordRules.map(({ label, met }) => {
+                            const color = met ? "#15803D" : "#6B7280";
+
+                            return (
+                                <View
+                                    key={label}
+                                    accessible
+                                    accessibilityLabel={`${label}, ${met ? "met" : "not met"}`}
+                                    style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+                                >
+                                    <Ionicons
+                                        name={met ? "checkmark-circle" : "ellipse-outline"}
+                                        size={18}
+                                        color={color}
+                                    />
+                                    <Text style={{ color, fontSize: 14 }}>{label}</Text>
+                                </View>
+                            );
+                        })}
+                    </View>
                 </View>
 
                 <AppButton
                     title="Log in" 
                     onPress={handleEmailLogin} 
                     textStyle={{fontFamily: "RethinkSans-SemiBold"}}
-                    buttonStyle={{marginTop: 30, width: "100%"}}
+                    buttonStyle={{marginTop: 20, width: "100%"}}
                     isLoading={isLoading}
+                    disabled={!isPasswordValid}
                 />
                 <View 
                     style={{
